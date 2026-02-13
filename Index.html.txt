@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Razan ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff4e73,#ff9a9e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.heart-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    top:0;
+    left:0;
+}
+
+.heart-bg span{
+    position:absolute;
+    display:block;
+    color:white;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh); opacity:1;}
+    100%{ transform:translateY(-10vh); opacity:0;}
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    display:none;
+    animation:fadeIn 1.5s ease-in-out;
+}
+
+h1{ color:#ff4e73; }
+
+p{ color:#444; line-height:1.6; }
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4e73;
+    color:white;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    text-align:center;
+}
+
+.login{ text-align:center; }
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-bg" id="hearts"></div>
+
+<div class="login" id="login">
+    <h2 style="color:white;">For Razan ❤️</h2>
+    <input type="password" id="password" placeholder="Enter 1218">
+    <br>
+    <button onclick="checkPassword()">Open Your Letter</button>
+</div>
+
+<div class="card" id="card">
+    <h1>My Beautiful Razan ❤️</h1>
+    <p>
+        Razan, from the moment you walked into my life,  
+        everything changed in the most beautiful way.  
+        Your smile is my favorite view,  
+        your voice is my comfort,  
+        and your heart is my home.  
+
+        I choose you today, tomorrow, and forever.  
+        I love you more than you will ever know. 💕
+    </p>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function checkPassword(){
+    var pass = document.getElementById("password").value;
+    if(pass === "1218"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("card").style.display="block";
+        document.getElementById("music").play();
+        heartExplosion();
+    } else {
+        alert("Wrong Password ❤️");
+    }
+}
+
+for(let i=0;i<25;i++){
+    let heart=document.createElement("span");
+    heart.innerHTML="❤️";
+    heart.style.position="absolute";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animation="float "+(5+Math.random()*10)+"s linear infinite";
+    document.getElementById("hearts").appendChild(heart);
+}
+
+function heartExplosion(){
+    for(let i=0;i<40;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="💖";
+        heart.style.position="absolute";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.fontSize="25px";
+        heart.style.pointerEvents="none";
+        heart.style.transition="all 1s ease-out";
+
+        document.body.appendChild(heart);
+
+        let angle=Math.random()*2*Math.PI;
+        let distance=150+Math.random()*200;
+        let x=Math.cos(angle)*distance;
+        let y=Math.sin(angle)*distance;
+
+        setTimeout(()=>{
+            heart.style.transform=`translate(${x}px, ${y}px)`;
+            heart.style.opacity="0";
+        },10);
+
+        setTimeout(()=>{ heart.remove(); },1000);
+    }
+}
+</script>
+
+</body>
+</html>
